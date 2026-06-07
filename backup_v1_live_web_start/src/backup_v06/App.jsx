@@ -1,0 +1,453 @@
+import { useEffect, useRef } from "react";
+import "./App.css";
+
+function App() {
+const myLocation = useRef({
+
+  lat: 28.6139,
+
+  lon: 77.2090
+
+});
+
+const radarRange = 200;
+
+const planes = useRef([]);
+  const radar = useRef(null);
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+
+(position) => {
+
+  console.log("GPS CONNECTED");
+
+  myLocation.current = {
+
+    lat: position.coords.latitude,
+
+    lon: position.coords.longitude
+
+  };
+
+
+},
+
+(error) => {
+
+  console.log("GPS FAILED");
+
+  console.log(error);
+
+}
+
+);
+async function getAircraft(){
+
+try {
+
+const response = await fetch(
+"http://localhost:4000/aircraft"
+);
+
+
+const data = await response.json();
+
+
+planes.current = data.states
+
+.filter(
+plane => plane[5] && plane[6]
+)
+
+.map(
+
+plane => ({
+
+name:
+
+plane[1]?.trim() || "UNKNOWN",
+
+
+lon:
+
+plane[5],
+
+
+lat:
+
+plane[6],
+
+
+altitude:
+
+Number(plane[7])
+
+})
+
+);
+
+
+console.log(
+"Aircraft loaded:",
+planes.current
+);
+
+
+}
+
+catch(error){
+
+console.log(
+"AIRCRAFT ERROR",
+error
+);
+
+}
+
+}
+
+
+
+getAircraft();
+
+
+setInterval(
+getAircraft,
+10000
+);
+
+    const canvas = radar.current;
+    const ctx = canvas.getContext("2d");
+
+    let angle = 0;
+
+    function drawRadar() {
+
+      // dark background with fading effect
+      ctx.fillStyle = "rgba(0, 15, 0, 0.35)";
+      ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+
+      let centerX = canvas.width / 2;
+      let centerY = canvas.height / 2;
+      
+
+// compass letters
+
+ctx.fillStyle = "#00ff66";
+
+ctx.font = "20px monospace";
+
+ctx.fillText(
+  "N",
+  centerX - 5,
+  40
+);
+
+ctx.fillText(
+  "S",
+  centerX - 5,
+  canvas.height - 30
+);
+
+ctx.fillText(
+  "W",
+  30,
+  centerY
+);
+
+ctx.fillText(
+  "E",
+  canvas.width - 40,
+  centerY
+);
+// crosshair
+
+ctx.beginPath();
+
+ctx.moveTo(
+  centerX,
+  50
+);
+
+ctx.lineTo(
+  centerX,
+  canvas.height - 50
+);
+
+
+ctx.moveTo(
+  50,
+  centerY
+);
+
+
+ctx.lineTo(
+  canvas.width - 50,
+  centerY
+);
+
+
+ctx.stroke();
+      // radar circles
+      ctx.strokeStyle = "#00ff66";
+      ctx.lineWidth = 2;
+      ctx.shadowBlur = 1;
+
+ctx.shadowColor = "#99efbb";
+
+
+      for (let radius = 100; radius <= 350; radius += 100) {
+
+        ctx.beginPath();
+
+        ctx.arc(
+          centerX,
+          centerY,
+          radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.stroke();
+
+      }
+
+
+      // radar sweep arm
+
+      let endX =
+        centerX + 350 * Math.cos(angle);
+
+      let endY =
+        centerY + 350 * Math.sin(angle);
+
+
+      ctx.beginPath();
+
+      ctx.moveTo(
+        centerX,
+        centerY
+      );
+
+      ctx.lineTo(
+        endX,
+        endY
+      );
+
+      ctx.stroke();
+
+
+      angle += 0.02;
+
+
+      // GPS aircraft
+
+planes.current.forEach((plane)=>{
+  let distance = getDistance(plane);
+
+
+if(distance > radarRange){
+
+return;
+
+}
+
+
+let position = convertToRadar(plane);
+
+
+aircraft(
+
+position.x,
+
+position.y,
+
+plane.name,
+
+plane.altitude
+
+);
+
+
+});
+// radar information display
+
+ctx.fillStyle = "#00ff66";
+
+ctx.font = "16px monospace";
+
+
+ctx.fillText(
+  "GREEN SCOPE",
+  520,
+  120
+);
+
+
+ctx.fillText(
+  "LAT: " + myLocation.current.lat.toFixed(4),
+  520,
+  150
+);
+
+
+ctx.fillText(
+  "LON: " + myLocation.current.lon.toFixed(4),
+  520,
+  180
+);
+
+
+ctx.fillText(
+  "RANGE: " + radarRange + " NM",
+  520,
+  210
+);
+
+      requestAnimationFrame(drawRadar);
+
+    }
+
+function getDistance(plane){
+
+const kmPerDegree = 111;
+
+
+let northSouth =
+
+(plane.lat - myLocation.current.lat)
+
+* kmPerDegree;
+
+
+let eastWest =
+
+(plane.lon - myLocation.current.lon)
+
+* kmPerDegree;
+
+
+let distanceKm = Math.sqrt(
+
+northSouth * northSouth
+
++
+
+eastWest * eastWest
+
+);
+
+
+return distanceKm * 0.539957;
+
+}
+function convertToRadar(plane){
+
+const kmPerDegree = 111;
+
+
+let northSouth =
+
+(plane.lat - myLocation.current.lat)
+
+* kmPerDegree;
+
+
+let eastWest =
+
+(plane.lon - myLocation.current.lon)
+
+* kmPerDegree;
+
+
+let scale = 5;
+
+
+return {
+
+x:
+
+canvas.width/2
+
++ eastWest*scale,
+
+
+y:
+
+canvas.height/2
+
+- northSouth*scale
+
+
+};
+
+
+}
+   function aircraft(x, y, name, altitude) {
+
+ctx.fillStyle = "#00ff66";
+
+
+ctx.font = "20px monospace";
+
+ctx.fillText(
+"✈",
+x,
+y
+);
+
+
+ctx.font = "14px monospace";
+
+
+ctx.fillText(
+name,
+x + 15,
+y
+);
+
+
+ctx.fillText(
+
+"FL" + Math.round(Number(altitude) / 100),
+
+x + 15,
+
+y + 18
+
+);
+
+}
+
+
+    drawRadar();
+
+
+  }, []);
+
+
+  return (
+
+    <canvas
+
+      ref={radar}
+
+      width="800"
+
+      height="800"
+
+    />
+
+  );
+
+}
+
+
+export default App;

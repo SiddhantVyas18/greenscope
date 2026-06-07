@@ -1,0 +1,32 @@
+body {
+
+  margin: 0;
+
+  background: black;
+
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+
+
+canvas {
+
+  background: black;
+
+  border-radius: 50%;
+
+
+  box-shadow:
+
+  0 0 40px #00ff66,
+  inset 0 0 50px #003300;
+
+
+}
