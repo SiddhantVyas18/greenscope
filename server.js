@@ -44,7 +44,7 @@ const now = Date.now();
 
   if (
     aircraftCache &&
-    now - lastUpdate < 300000
+    now - lastUpdate < 15000
   ) {
 
     return res.json(
@@ -72,7 +72,7 @@ userLat
 +
 userLon
 +
-"/dist/50"
+"/dist/15"
 
 );
 
@@ -146,50 +146,7 @@ converted
         aircraftCache
       );
 
-    } else {
-
-res.json({
-
-states:[
-
-[
-"sim001",
-"SIM001",
-"",
-"",
-90,
-77.30,
-28.70,
-11000
-],
-
-[
-"sim002",
-"SIM002",
-"",
-"",
-220,
-77.05,
-28.50,
-12000
-],
-
-[
-"sim003",
-"SIM003",
-"",
-"",
-45,
-77.40,
-28.65,
-9000
-]
-
-]
-
-});
-
-}
+    
 
   }
 

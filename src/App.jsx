@@ -136,6 +136,7 @@ getAircraft,
 
     const canvas = radar.current;
     const ctx = canvas.getContext("2d");
+    
 
     let angle = 0;
 
@@ -416,14 +417,22 @@ ctx.fillStyle = "#00ff66";
 
 ctx.font = "20px monospace";
 
-ctx.fillText(
-"✈",
+ctx.fillStyle = "#000000";
+
+ctx.beginPath();
+
+ctx.arc(
 x,
-y
+y,
+4,
+0,
+Math.PI * 2
 );
 
+ctx.fill();
 
-ctx.font = "14px monospace";
+
+ctx.font = "bold 14px monospace";
 
 
 ctx.fillText(
@@ -432,7 +441,7 @@ x + 15,
 y
 );
 
-
+/*
 ctx.fillText(
 
 "FL" + Math.round(Number(altitude) / 100),
@@ -442,7 +451,7 @@ x + 15,
 y + 18
 
 );
-
+*/
 }
 
 
