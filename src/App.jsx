@@ -17,6 +17,7 @@ const planes = useRef([]);
 const radar = useRef(null);
 
 const selectedPlane = useRef(null);
+const aircraftTrails = useRef({});
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
@@ -355,6 +356,54 @@ let position = convertToRadar(plane);
 plane.screenX = position.x;
 
 plane.screenY = position.y;
+
+if(!aircraftTrails.current[plane.name]){
+
+aircraftTrails.current[plane.name] = [];
+
+}
+
+
+aircraftTrails.current[plane.name].push({
+
+x: position.x,
+
+y: position.y
+
+});
+
+
+if(aircraftTrails.current[plane.name].length > 5){
+
+aircraftTrails.current[plane.name].shift();
+
+}
+aircraftTrails.current[plane.name].forEach(
+(point, index)=>{
+
+
+ctx.fillStyle =
+"rgba(255,255,255," + (index * 0.15) + ")";
+
+
+ctx.beginPath();
+
+
+ctx.arc(
+point.x,
+point.y,
+2,
+0,
+Math.PI * 2
+);
+
+
+ctx.fill();
+
+
+}
+
+);
 aircraft(
 
 position.x,
