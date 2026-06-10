@@ -101,7 +101,11 @@ Number(plane[7]),
 
 heading:
 
-plane[4]
+plane[4],
+
+speed:
+
+plane[8]
 
 })
 

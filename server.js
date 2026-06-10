@@ -99,7 +99,9 @@ plane.lon,
 
 plane.lat,
 
-plane.alt_baro
+plane.alt_baro,
+
+plane.gs
 
 ]
 
@@ -140,13 +142,22 @@ converted
     );
 
 
-    if (aircraftCache) {
+        if (aircraftCache) {
 
       res.json(
         aircraftCache
       );
 
-    
+    } else {
+
+      res.json({
+
+        states: []
+
+      });
+
+    }
+
 
   }
 
