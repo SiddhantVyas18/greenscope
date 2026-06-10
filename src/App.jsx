@@ -410,6 +410,12 @@ ctx.fillText(
 375
 );
 
+ctx.fillText(
+"DIST     : " + getDistance(selectedPlane.current).toFixed(1) + " NM",
+520,
+400
+);
+
 
 }
 
