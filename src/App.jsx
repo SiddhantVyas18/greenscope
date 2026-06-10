@@ -296,7 +296,7 @@ plane.name,
 
 plane.altitude,
 
-plane.heading
+plane
 
 );
 
@@ -418,7 +418,10 @@ canvas.height/2
 
 
 
-   function aircraft(x, y, name, altitude) {
+   function aircraft(x, y, name, altitude, plane) {
+    plane.screenX = x;
+
+plane.screenY = y;
 
 ctx.fillStyle = "#00ff66";
 
@@ -469,15 +472,27 @@ y + 18
   }, []);
 
   function handleRadarClick(event){
+    
 
 const rect = radar.current.getBoundingClientRect();
 
-const mouseX = event.clientX - rect.left;
+const mouseX =
+(event.clientX - rect.left)
+*
+(radar.current.width / rect.width);
 
-const mouseY = event.clientY - rect.top;
+
+const mouseY =
+(event.clientY - rect.top)
+*
+(radar.current.height / rect.height);
+
+
 
 
 planes.current.forEach((plane)=>{
+
+  
 
 
 const distance = Math.sqrt(
@@ -491,7 +506,9 @@ const distance = Math.sqrt(
 );
 
 
-if(distance < 15){
+
+
+if(distance < 30){
 
 selectedPlane.current = plane;
 
@@ -512,6 +529,8 @@ plane
   return (
 
     <canvas
+
+    onClick={handleRadarClick}
     
       ref={radar}
 
