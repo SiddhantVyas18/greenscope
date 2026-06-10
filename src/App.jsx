@@ -356,72 +356,85 @@ if(selectedPlane.current){
 ctx.fillStyle = "rgba(0,0,0,0.3)";
 
 ctx.fillRect(
-500,
-240,
-230,
-160
+170,
+90,
+135,
+130
 );
 
 
 // border
 
-ctx.strokeStyle = "#00ff66";
+ctx.strokeStyle = "#FFF000";
 
 ctx.strokeRect(
-500,
-240,
-230,
-160
+170,
+90,
+135,
+130
 );
 
 
 // text
 
-ctx.fillStyle = "#00ff66";
+ctx.fillStyle = "#FFF000";
 
-ctx.font = "bold 14px monospace";
+ctx.font = "bold 11px monospace";
 
 
 ctx.fillText(
 "AIRCRAFT",
-520,
-270
+175,
+100
 );
 
 
-ctx.font = "12px monospace";
+ctx.font = "10px monospace";
 
 
 ctx.fillText(
 "CALLSIGN : " + selectedPlane.current.name,
-520,
-300
+175,
+115
+);
+
+ctx.fillText(
+"REG      : " + selectedPlane.current.registration,
+175,
+130
+);
+
+
+ctx.fillText(
+"TYPE     : " + selectedPlane.current.type,
+175,
+145
 );
 
 
 ctx.fillText(
 "ALT      : FL" + Math.round(selectedPlane.current.altitude / 100),
-520,
-325
+175,
+160
 );
 
 
 ctx.fillText(
 "HDG      : " + Math.round(selectedPlane.current.heading) + "°",
-520,
-350
+175,
+175
 );
 
 ctx.fillText(
 "SPD      : " + Math.round(selectedPlane.current.speed) + " KT",
-520,
-375
+175,
+190
 );
 
 ctx.fillText(
 "DIST     : " + getDistance(selectedPlane.current).toFixed(1) + " NM",
-520,
-400
+175,
+205
 );
 
 
@@ -600,8 +613,15 @@ const distance = Math.sqrt(
 
 
 if(distance < 30){
+  
 
 selectedPlane.current = plane;
+
+setTimeout(()=>{
+
+selectedPlane.current = null;
+
+},10000);
 
 console.log(
 "SELECTED",
@@ -612,6 +632,7 @@ plane
 
 
 });
+
 
 
 }
