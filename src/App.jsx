@@ -146,7 +146,7 @@ getAircraft();
 
 setInterval(
 getAircraft,
-60000
+5000
 );
 
     const canvas = radar.current;
@@ -201,7 +201,9 @@ ctx.fillText(
   centerY
 );
 // crosshair
+ctx.strokeStyle = "#00ff66";
 
+ctx.lineWidth = 2;
 ctx.beginPath();
 
 ctx.moveTo(
@@ -253,31 +255,86 @@ ctx.shadowColor = "#99efbb";
       }
 
 
-      // radar sweep arm
+      // radar sweep trail
 
-      let endX =
-        centerX + 350 * Math.cos(angle);
-
-      let endY =
-        centerY + 350 * Math.sin(angle);
+for(let i = 0; i < 45; i++){
 
 
-      ctx.beginPath();
-
-      ctx.moveTo(
-        centerX,
-        centerY
-      );
-
-      ctx.lineTo(
-        endX,
-        endY
-      );
-
-      ctx.stroke();
+let trailAngle =
+angle - i * 0.015;
 
 
-      angle += 0.02;
+let trailX =
+centerX + 350 * Math.cos(trailAngle);
+
+
+let trailY =
+centerY + 350 * Math.sin(trailAngle);
+
+
+ctx.beginPath();
+
+
+ctx.moveTo(
+centerX,
+centerY
+);
+
+
+ctx.lineTo(
+trailX,
+trailY
+);
+
+
+ctx.strokeStyle =
+"rgba(0,255,100," + (0.6 - i * 0.012) + ")";
+
+
+ctx.lineWidth =
+5;
+
+
+ctx.stroke();
+
+
+}
+
+
+// main sweep line
+
+let endX =
+centerX + 350 * Math.cos(angle);
+
+
+let endY =
+centerY + 350 * Math.sin(angle);
+
+
+ctx.strokeStyle = "#00ff66";
+
+ctx.lineWidth = 3;
+
+
+ctx.beginPath();
+
+
+ctx.moveTo(
+centerX,
+centerY
+);
+
+
+ctx.lineTo(
+endX,
+endY
+);
+
+
+ctx.stroke();
+
+
+angle += 0.01;
 
 
       // GPS aircraft
@@ -366,7 +423,7 @@ ctx.fillRect(
 // border
 
 ctx.strokeStyle = "#FFF000";
-
+ctx.lineWidth = 1;
 ctx.strokeRect(
 170,
 90,
@@ -563,14 +620,7 @@ Math.PI * 2
 ctx.fill();
 
 
-ctx.font = "bold 14px monospace";
 
-
-ctx.fillText(
-name,
-x + 15,
-y
-);
 
 /*
 ctx.fillText(
