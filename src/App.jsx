@@ -532,7 +532,23 @@ ctx.fillStyle = "#00ff66";
 
 ctx.font = "20px monospace";
 
+if(
+
+selectedPlane.current &&
+
+selectedPlane.current.name === name
+
+){
+
+ctx.fillStyle = "#FFF000";
+
+}
+
+else{
+
 ctx.fillStyle = "#FFFFFF";
+
+}
 
 ctx.beginPath();
 
