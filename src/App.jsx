@@ -577,7 +577,7 @@ y + 18
 
   function handleRadarClick(event){
     
-
+let clickedPlane = null;
 const rect = radar.current.getBoundingClientRect();
 
 const mouseX =
@@ -613,26 +613,32 @@ const distance = Math.sqrt(
 
 
 if(distance < 30){
-  
 
-selectedPlane.current = plane;
-
-setTimeout(()=>{
-
-selectedPlane.current = null;
-
-},10000);
-
-console.log(
-"SELECTED",
-plane
-);
+clickedPlane = plane;
 
 }
 
 
 });
 
+
+if(clickedPlane){
+
+selectedPlane.current = clickedPlane;
+
+console.log(
+"SELECTED",
+clickedPlane
+);
+
+
+}
+
+else{
+
+selectedPlane.current = null;
+
+}
 
 
 }
