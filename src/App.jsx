@@ -336,6 +336,39 @@ ctx.fillText(
   210
 );
 
+if(selectedPlane.current){
+
+
+ctx.fillText(
+"SELECTED",
+520,
+260
+);
+
+
+ctx.fillText(
+selectedPlane.current.name,
+520,
+290
+);
+
+
+ctx.fillText(
+"ALT: " + selectedPlane.current.altitude + " FT",
+520,
+320
+);
+
+
+ctx.fillText(
+"HDG: " + Math.round(selectedPlane.current.heading),
+520,
+350
+);
+
+
+}
+
       requestAnimationFrame(drawRadar);
 
     }
