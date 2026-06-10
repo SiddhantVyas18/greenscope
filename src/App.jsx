@@ -13,7 +13,10 @@ const myLocation = useRef({
 const radarRange = 50;
 
 const planes = useRef([]);
-  const radar = useRef(null);
+
+const radar = useRef(null);
+
+const selectedPlane = useRef(null);
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
@@ -280,7 +283,9 @@ return;
 
 let position = convertToRadar(plane);
 
+plane.screenX = position.x;
 
+plane.screenY = position.y;
 aircraft(
 
 position.x,
@@ -410,6 +415,47 @@ canvas.height/2
 
 
 }
+function handleRadarClick(event){
+
+const rect = radar.current.getBoundingClientRect();
+
+const mouseX = event.clientX - rect.left;
+
+const mouseY = event.clientY - rect.top;
+
+
+planes.current.forEach((plane)=>{
+
+
+const distance = Math.sqrt(
+
+(mouseX - plane.screenX) ** 2
+
++
+
+(mouseY - plane.screenY) ** 2
+
+);
+
+
+if(distance < 15){
+
+selectedPlane.current = plane;
+
+console.log(
+"SELECTED",
+plane
+);
+
+}
+
+
+});
+
+
+}
+
+
    function aircraft(x, y, name, altitude) {
 
 ctx.fillStyle = "#00ff66";
@@ -417,7 +463,7 @@ ctx.fillStyle = "#00ff66";
 
 ctx.font = "20px monospace";
 
-ctx.fillStyle = "#000000";
+ctx.fillStyle = "#FFFFFF";
 
 ctx.beginPath();
 
@@ -464,7 +510,7 @@ y + 18
   return (
 
     <canvas
-
+    
       ref={radar}
 
       width="800"
