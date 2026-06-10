@@ -404,6 +404,12 @@ ctx.fillText(
 350
 );
 
+ctx.fillText(
+"SPD      : " + Math.round(selectedPlane.current.speed) + " KT",
+520,
+375
+);
+
 
 }
 
