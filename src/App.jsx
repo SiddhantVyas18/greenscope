@@ -339,29 +339,63 @@ ctx.fillText(
 if(selectedPlane.current){
 
 
+// information box
+
+ctx.fillStyle = "rgba(0,0,0,0.3)";
+
+ctx.fillRect(
+500,
+240,
+230,
+160
+);
+
+
+// border
+
+ctx.strokeStyle = "#00ff66";
+
+ctx.strokeRect(
+500,
+240,
+230,
+160
+);
+
+
+// text
+
+ctx.fillStyle = "#00ff66";
+
+ctx.font = "bold 14px monospace";
+
+
 ctx.fillText(
-"SELECTED",
+"AIRCRAFT",
 520,
-260
+270
+);
+
+
+ctx.font = "12px monospace";
+
+
+ctx.fillText(
+"CALLSIGN : " + selectedPlane.current.name,
+520,
+300
 );
 
 
 ctx.fillText(
-selectedPlane.current.name,
+"ALT      : FL" + Math.round(selectedPlane.current.altitude / 100),
 520,
-290
+325
 );
 
 
 ctx.fillText(
-"ALT: " + selectedPlane.current.altitude + " FT",
-520,
-320
-);
-
-
-ctx.fillText(
-"HDG: " + Math.round(selectedPlane.current.heading),
+"HDG      : " + Math.round(selectedPlane.current.heading) + "°",
 520,
 350
 );
