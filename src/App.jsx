@@ -121,10 +121,7 @@ plane[3]
 );
 
 
-console.log(
-"Aircraft loaded:",
-planes.current
-);
+
 
 
 }
@@ -741,10 +738,7 @@ if(clickedPlane){
 
 selectedPlane.current = clickedPlane;
 
-console.log(
-"SELECTED",
-clickedPlane
-);
+
 
 
 }
