@@ -415,45 +415,7 @@ canvas.height/2
 
 
 }
-function handleRadarClick(event){
 
-const rect = radar.current.getBoundingClientRect();
-
-const mouseX = event.clientX - rect.left;
-
-const mouseY = event.clientY - rect.top;
-
-
-planes.current.forEach((plane)=>{
-
-
-const distance = Math.sqrt(
-
-(mouseX - plane.screenX) ** 2
-
-+
-
-(mouseY - plane.screenY) ** 2
-
-);
-
-
-if(distance < 15){
-
-selectedPlane.current = plane;
-
-console.log(
-"SELECTED",
-plane
-);
-
-}
-
-
-});
-
-
-}
 
 
    function aircraft(x, y, name, altitude) {
@@ -505,6 +467,46 @@ y + 18
 
 
   }, []);
+
+  function handleRadarClick(event){
+
+const rect = radar.current.getBoundingClientRect();
+
+const mouseX = event.clientX - rect.left;
+
+const mouseY = event.clientY - rect.top;
+
+
+planes.current.forEach((plane)=>{
+
+
+const distance = Math.sqrt(
+
+(mouseX - plane.screenX) ** 2
+
++
+
+(mouseY - plane.screenY) ** 2
+
+);
+
+
+if(distance < 15){
+
+selectedPlane.current = plane;
+
+console.log(
+"SELECTED",
+plane
+);
+
+}
+
+
+});
+
+
+}
 
 
   return (
