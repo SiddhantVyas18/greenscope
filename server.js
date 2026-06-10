@@ -89,9 +89,9 @@ plane.hex,
 
 plane.flight || "UNKNOWN",
 
-"",
+plane.r,
 
-"",
+plane.t,
 
 plane.track,
 

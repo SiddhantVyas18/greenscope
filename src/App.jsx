@@ -105,7 +105,15 @@ plane[4],
 
 speed:
 
-plane[8]
+plane[8],
+
+registration:
+
+plane[2],
+
+type:
+
+plane[3]
 
 })
 
