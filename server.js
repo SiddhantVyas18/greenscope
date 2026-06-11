@@ -137,15 +137,8 @@ converted
 
 
     console.log(
-
-"Aircraft API error:",
-
-error.response?.status,
-
-error.response?.data,
-
-error.message
-
+"FULL AIRCRAFT ERROR:",
+JSON.stringify(error, null, 2)
 );
 
 
