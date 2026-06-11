@@ -137,9 +137,16 @@ converted
 
 
     console.log(
-      "Aircraft API error:",
-      error.message
-    );
+
+"Aircraft API error:",
+
+error.response?.status,
+
+error.response?.data,
+
+error.message
+
+);
 
 
         if (aircraftCache) {
