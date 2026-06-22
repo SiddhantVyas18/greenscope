@@ -688,7 +688,53 @@ y + 18
 
 
   }, []);
+function startRadarSound(){
 
+if(radarHum.current){
+
+return;
+
+}
+
+
+audioContext.current =
+new AudioContext();
+
+
+const oscillator =
+audioContext.current.createOscillator();
+
+
+const gain =
+audioContext.current.createGain();
+
+
+oscillator.type = "sawtooth";
+
+
+oscillator.frequency.value = 55;
+
+
+gain.gain.value = 0.015;
+
+
+oscillator.connect(
+gain
+);
+
+
+gain.connect(
+audioContext.current.destination
+);
+
+
+oscillator.start();
+
+
+radarHum.current = oscillator;
+
+
+}
   function handleRadarClick(event){
     
 let clickedPlane = null;
