@@ -18,6 +18,8 @@ const radar = useRef(null);
 
 const selectedPlane = useRef(null);
 const aircraftTrails = useRef({});
+const audioContext = useRef(null);
+const radarHum = useRef(null);
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
